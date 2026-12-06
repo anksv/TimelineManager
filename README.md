@@ -24,6 +24,7 @@ No dependencies; needs Node 18+.
 - **Tasks / events** - drag to move, drag a bar's ends to resize, double-click to rename, `+ bar` / `+ ◆` on a row to add.
 - **Scope text per phase** - double-click empty space on a row to set it for that phase.
 - **Hide for meetings** - the 👁 button hides a whole team, a row, or a single bar/diamond (hover a bar to see it). Hidden items stay in the plan and still move with it, so dates never change; the toolbar's *Hidden (n)* button lists them and brings them back (*Show* / *Show all*). Saved as `"hidden": true` in the JSON.
+- **Presentation mode** - the *Present* button (or press `P`) hides the toolbar, the gate table and every edit/hide button, shows the title, and refits the plan to the full width. Gates, bars and diamonds can still be dragged for live what-ifs. Exit with `Esc`, `P`, or the faint button top-right. Open `http://localhost:5173/#present` to start in this mode.
 - Teams and rows: `+ Team`, `+ row`, `×`. Export/Import JSON from the toolbar.
 
 ## Configuration
