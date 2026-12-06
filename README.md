@@ -39,3 +39,17 @@ All edits autosave to `data/timeline.json` (commit it to keep your plan in git).
                          "tasks": [{ "id": "", "name": "", "start": "", "end": "" }],
                          "events": [{ "id": "", "name": "", "date": "" }] }] }] }
 ```
+
+## Sharing with someone non-technical (GitHub Pages)
+
+The app also runs as a plain static site, so a friend only needs a link - no Node, no install, any browser on Windows/Mac.
+Without the Node server it loads the bundled sample plan and keeps each visitor's edits **in their own browser**
+(your `data/timeline.json` is never touched; a *Reset sample* button appears to start over; Export/Import still work).
+
+One-time setup, after you push `main`:
+
+1. GitHub repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. The workflow `.github/workflows/pages.yml` runs on every push to `main` (watch it under the **Actions** tab).
+3. Share the link `https://anksv.github.io/TimelineManager/`.
+
+Note the repo is public, so the plan in `data/timeline.json` is public too - edit it to something shareable before pushing.

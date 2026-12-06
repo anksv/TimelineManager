@@ -7,7 +7,10 @@ const LABEL_W = GROUP_W + ROW_LABEL_W;
 const LANE_H = 28;
 const PAD = 8;
 
+const LS_KEY = 'timeline-manager-v1';
+
 const state = {
+  static: false, // true when there is no Node server (e.g. GitHub Pages): edits live in this browser only
   tl: null,
   origin: 0, // first visible day; only ever moves left so the view doesn't jump
   ppd: 6, // pixels per day
@@ -46,6 +49,15 @@ function setStatus(text, cls = '') {
   $('#float-hint').textContent = cls === 'hint' ? text : '';
 }
 function persist() {
+  if (state.static) {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(state.tl));
+      setStatus('Saved in this browser ✓');
+    } catch {
+      setStatus('Could not save in this browser', 'err');
+    }
+    return;
+  }
   setStatus('Saving…');
   clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => {
@@ -465,6 +477,11 @@ function setPresenting(on) {
 }
 
 function wire() {
+  $('#reset').addEventListener('click', () => {
+    if (!confirm('Discard your changes in this browser and go back to the sample plan?')) return;
+    localStorage.removeItem(LS_KEY);
+    location.reload();
+  });
   $('#present').addEventListener('click', () => setPresenting(true));
   $('#exit-present').addEventListener('click', () => setPresenting(false));
   document.addEventListener('keydown', (e) => {
@@ -506,13 +523,22 @@ function wire() {
 
 async function init() {
   wire();
+  let raw = null;
   try {
     const r = await fetch('/api/timeline');
     if (!r.ok) throw new Error(r.status);
-    state.tl = M.normalize(await r.json());
+    raw = await r.json();
   } catch {
-    state.tl = M.normalize({ title: 'New timeline', start: new Date().toLocaleDateString('en-CA'), end: M.toIso(M.toDay(new Date().toLocaleDateString('en-CA')) + 180), gates: [], teams: [] });
+    // No server: use this browser's saved copy, else the bundled sample (timeline.json).
+    state.static = true;
+    $('#reset').hidden = false;
+    try { raw = JSON.parse(localStorage.getItem(LS_KEY)); } catch { /* ignore */ }
+    if (!raw) {
+      try { raw = await (await fetch('timeline.json')).json(); } catch { /* ignore */ }
+    }
   }
+  const today = new Date().toLocaleDateString('en-CA');
+  state.tl = M.normalize(raw || { title: 'New timeline', start: today, end: M.toIso(M.toDay(today) + 180), gates: [], teams: [] });
   document.title = state.tl.title;
   fit();
   setStatus('');
