@@ -1,0 +1,337 @@
+{
+  "title": "Product Release Plan",
+  "start": "2027-01-04",
+  "end": "2027-08-02",
+  "gates": [
+    {
+      "id": "g1",
+      "name": "G1 Concept",
+      "phase": "Initiation",
+      "date": "2027-02-17"
+    },
+    {
+      "id": "g2",
+      "name": "G2 Design Freeze",
+      "phase": "Design",
+      "date": "2027-03-29"
+    },
+    {
+      "id": "g3",
+      "name": "G3 Build Complete",
+      "phase": "Build",
+      "date": "2027-05-10"
+    },
+    {
+      "id": "g4",
+      "name": "G4 Test Exit",
+      "phase": "Test",
+      "date": "2027-06-14"
+    },
+    {
+      "id": "g5",
+      "name": "G5 Go-Live",
+      "phase": "Launch",
+      "date": "2027-07-12"
+    }
+  ],
+  "teams": [
+    {
+      "id": "product",
+      "name": "Product",
+      "color": "#f2b705",
+      "rows": [
+        {
+          "id": "r11",
+          "name": "UX & Design",
+          "scopes": {},
+          "tasks": [
+            {
+              "id": "t7",
+              "name": "Research",
+              "start": "2027-01-15",
+              "end": "2027-03-05"
+            },
+            {
+              "id": "t8",
+              "name": "UI design",
+              "start": "2027-03-05",
+              "end": "2027-04-19"
+            },
+            {
+              "id": "t9",
+              "name": "Design QA",
+              "start": "2027-04-26",
+              "end": "2027-05-24"
+            }
+          ],
+          "events": []
+        },
+        {
+          "id": "jgf82l",
+          "name": "Scope 2",
+          "scopes": {},
+          "tasks": [],
+          "events": []
+        },
+        {
+          "id": "mcowra",
+          "name": "Scope 3",
+          "scopes": {},
+          "tasks": [],
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "eng",
+      "name": "Engineering",
+      "color": "#0b6fb8",
+      "rows": [
+        {
+          "id": "r18",
+          "name": "Backend",
+          "scopes": {},
+          "tasks": [
+            {
+              "id": "t12",
+              "name": "Architecture",
+              "start": "2027-01-27",
+              "end": "2027-03-13"
+            },
+            {
+              "id": "t13",
+              "name": "API contracts",
+              "start": "2027-03-13",
+              "end": "2027-04-19"
+            },
+            {
+              "id": "t14",
+              "name": "Services",
+              "start": "2027-04-19",
+              "end": "2027-05-31"
+            },
+            {
+              "id": "t15",
+              "name": "Tuning",
+              "start": "2027-05-31",
+              "end": "2027-07-05"
+            }
+          ],
+          "events": [
+            {
+              "id": "e16",
+              "name": "Alpha",
+              "date": "2027-05-03"
+            },
+            {
+              "id": "e17",
+              "name": "Beta",
+              "date": "2027-06-07"
+            }
+          ]
+        },
+        {
+          "id": "r23",
+          "name": "Frontend",
+          "scopes": {},
+          "tasks": [
+            {
+              "id": "t19",
+              "name": "Prototype",
+              "start": "2027-02-06",
+              "end": "2027-03-17"
+            },
+            {
+              "id": "t20",
+              "name": "Components",
+              "start": "2027-03-21",
+              "end": "2027-04-26"
+            },
+            {
+              "id": "t21",
+              "name": "Screens",
+              "start": "2027-04-26",
+              "end": "2027-06-07"
+            },
+            {
+              "id": "t22",
+              "name": "Bug fixing",
+              "start": "2027-06-07",
+              "end": "2027-07-05"
+            }
+          ],
+          "events": []
+        },
+        {
+          "id": "r30",
+          "name": "Infrastructure",
+          "scopes": {},
+          "tasks": [
+            {
+              "id": "t24",
+              "name": "Environments",
+              "start": "2027-03-05",
+              "end": "2027-04-05"
+            },
+            {
+              "id": "t25",
+              "name": "CI/CD",
+              "start": "2027-04-05",
+              "end": "2027-05-10"
+            },
+            {
+              "id": "t26",
+              "name": "Load test",
+              "start": "2027-05-24",
+              "end": "2027-06-28"
+            },
+            {
+              "id": "t27",
+              "name": "Cutover",
+              "start": "2027-07-05",
+              "end": "2027-07-15"
+            }
+          ],
+          "events": [
+            {
+              "id": "e28",
+              "name": "Staging",
+              "date": "2027-06-28"
+            },
+            {
+              "id": "e29",
+              "name": "Launch",
+              "date": "2027-07-12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "name": "QA",
+      "color": "#c0504d",
+      "rows": [
+        {
+          "id": "r34",
+          "name": "Automation",
+          "scopes": {},
+          "tasks": [
+            {
+              "id": "t31",
+              "name": "Test strategy",
+              "start": "2027-03-13",
+              "end": "2027-04-12"
+            },
+            {
+              "id": "t32",
+              "name": "Framework",
+              "start": "2027-04-12",
+              "end": "2027-05-24"
+            },
+            {
+              "id": "t33",
+              "name": "Regression",
+              "start": "2027-05-24",
+              "end": "2027-07-05"
+            }
+          ],
+          "events": []
+        },
+        {
+          "id": "r38",
+          "name": "UAT",
+          "scopes": {},
+          "tasks": [
+            {
+              "id": "t35",
+              "name": "UAT plan",
+              "start": "2027-05-03",
+              "end": "2027-05-24"
+            },
+            {
+              "id": "t36",
+              "name": "UAT run",
+              "start": "2027-06-14",
+              "end": "2027-07-05"
+            }
+          ],
+          "events": [
+            {
+              "id": "e37",
+              "name": "UAT sign-off",
+              "date": "2027-07-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ops",
+      "name": "Operations",
+      "color": "#3b4a63",
+      "rows": [
+        {
+          "id": "r43",
+          "name": "Release readiness",
+          "scopes": {},
+          "tasks": [
+            {
+              "id": "t39",
+              "name": "Runbooks",
+              "start": "2027-04-05",
+              "end": "2027-05-17"
+            },
+            {
+              "id": "t40",
+              "name": "Support training",
+              "start": "2027-05-24",
+              "end": "2027-06-28"
+            },
+            {
+              "id": "t41",
+              "name": "Go/no-go prep",
+              "start": "2027-07-05",
+              "end": "2027-07-12"
+            }
+          ],
+          "events": [
+            {
+              "id": "e42",
+              "name": "Go/no-go",
+              "date": "2027-07-08"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7zcpxm",
+      "name": "New team",
+      "color": "#d6336c",
+      "rows": [
+        {
+          "id": "4pq3yl",
+          "name": "Scope 1",
+          "scopes": {},
+          "tasks": [],
+          "events": []
+        }
+      ]
+    },
+    {
+      "id": "exsgr5",
+      "name": "New team",
+      "color": "#2c7a7b",
+      "rows": [
+        {
+          "id": "mi898r",
+          "name": "Scope 1",
+          "scopes": {},
+          "tasks": [],
+          "events": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "timeline-manager",
+  "version": "0.1.0",
+  "description": "Configurable gate/milestone timeline planner with teams and sub-rows",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/model.test.js"
+  },
+  "engines": { "node": ">=18" }
+}

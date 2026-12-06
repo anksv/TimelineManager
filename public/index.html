@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timeline Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <input id="title" class="title" aria-label="Timeline title" spellcheck="false">
+    <label>Start <input type="date" id="start"></label>
+    <label>End <input type="date" id="end"></label>
+    <span class="sep"></span>
+    <label>When a date moves
+      <select id="mode">
+        <option value="push">push everything after 1:1</option>
+        <option value="ratio">push everything after by ratio</option>
+        <option value="single">move only that date</option>
+      </select>
+    </label>
+    <label id="ratio-wrap" hidden><input type="number" id="ratio" min="0" max="100" step="5"> %</label>
+    <span class="sep"></span>
+    <label>Zoom <input type="range" id="zoom" min="2" max="24" step="0.5"></label>
+    <button id="fit" type="button">Fit</button>
+    <button id="add-team" type="button">+ Team</button>
+    <button id="export" type="button">Export</button>
+    <label class="btn">Import<input type="file" id="import" accept="application/json" hidden></label>
+    <button id="present" type="button" title="Hide the toolbar and edit buttons (Esc to exit, P to toggle)">Present</button>
+    <button id="hidden-btn" type="button" title="Items hidden from the view (dates are unaffected)">Hidden (0)</button>
+    <div id="hidden-panel" class="popover" hidden></div>
+    <span id="status" role="status"></span>
+  </header>
+
+  <details id="gates-panel">
+    <summary>Milestones / gates <small>(drag a red marker on the timeline or edit here; drag bars/diamonds to move, drag bar ends to resize, double-click to rename)</small></summary>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Gate</th><th title="Name of the phase that ends at this gate">Phase ending here</th><th>Date</th><th title="Days since the previous gate (or start)">Phase days</th><th></th></tr></thead>
+        <tbody id="gate-rows"></tbody>
+      </table>
+    </div>
+    <button id="add-gate" type="button">+ Add gate at end</button>
+  </details>
+
+  <div id="float"><span id="float-hint"></span><button id="exit-present" type="button">Exit presentation (Esc)</button></div>
+  <h1 id="present-title"></h1>
+  <main id="scroller"><div id="grid"></div></main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
