@@ -19,7 +19,7 @@ No dependencies; needs Node 18+.
   - *push everything after 1:1* - all later gates, tasks, events and the end date shift by the same duration.
   - *push by ratio* - they follow by a percentage (phases shrink/grow).
   - *move only that date* - only that date moves; neighbouring phases stretch.
-- Tasks and events keep their relative position inside their phase, so they stretch/shift with it.
+- Task bars are rigid: they keep their length and move with the phase they start in. Only the bar you resize changes length. Diamonds follow their phase.
 - **Stretch the timeline from a bar** - drag the *right* edge of a task bar: later gates, tasks, events and the end date follow per the mode above (1:1 by default), so extending/shortening the bar extends/shortens the plan. In *move only that date* mode only the bar resizes.
 - **Tasks / events** - drag to move, drag a bar's ends to resize, double-click to rename, `+ bar` / `+ ◆` on a row to add.
 - **Scope text per phase** - double-click empty space on a row to set it for that phase.

@@ -102,12 +102,12 @@ test('push shifts tasks and events that sit after the moved gate', () => {
   assert.equal(r.events[0].date, '2027-03-26');
 });
 
-test('single mode stretches a task inside the phase and leaves later ones alone', () => {
+test('single mode never stretches a task; it keeps its duration and start phase position', () => {
   const tl = M.moveGate(withItems(), 1, '2027-03-15', { mode: 'single' });
   const r = tl.teams[0].rows[0];
   assert.equal(r.tasks[0].start, '2027-02-01');
-  assert.equal(r.tasks[0].end, '2027-03-15');
-  assert.equal(r.events[0].date, '2027-03-23'); // next phase is squeezed proportionally
+  assert.equal(r.tasks[0].end, '2027-03-01'); // unchanged length
+  assert.equal(r.events[0].date, '2027-03-23'); // events still follow their phase
 });
 
 test('addTask / addEvent / removeItem', () => {
@@ -147,4 +147,15 @@ test('normalize keeps hidden flags; hidden tasks still move with the plan', () =
   const moved = M.moveGate(n, 0, '2027-02-11', { mode: 'push' });
   assert.equal(moved.teams[0].rows[0].tasks[0].start, '2027-02-11');
   assert.equal(moved.teams[0].rows[0].tasks[0].hidden, true);
+});
+
+test('stretchAt never stretches other tasks: a bar crossing the cut keeps its length and place', () => {
+  const tl = withItems();
+  tl.teams[0].rows[0].tasks.push({ id: 'k2', name: 'Across', start: '2027-02-10', end: '2027-03-20' }); // spans cut 03-01
+  tl.teams[0].rows[0].tasks.push({ id: 'k3', name: 'After', start: '2027-03-05', end: '2027-03-15' });
+  const out = M.stretchAt(tl, '2027-03-01', '2027-03-11', { mode: 'push' }, { teamId: 't1', rowId: 'r1', id: 'k1' });
+  const t = Object.fromEntries(out.teams[0].rows[0].tasks.map((k) => [k.id, k]));
+  assert.deepEqual([t.k2.start, t.k2.end], ['2027-02-10', '2027-03-20']); // unchanged
+  assert.deepEqual([t.k3.start, t.k3.end], ['2027-03-15', '2027-03-25']); // shifted, same length
+  assert.equal(t.k1.end, '2027-03-11'); // only the dragged bar grew
 });

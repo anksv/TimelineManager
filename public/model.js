@@ -39,7 +39,7 @@ export function factorOf({ mode = 'push', ratio = 100 } = {}) {
 const work = (tl) => ({ start: toDay(tl.start), end: toDay(tl.end), gates: tl.gates.map((g) => toDay(g.date)) });
 
 // Piecewise-linear remap: a date keeps its relative position inside its phase when
-// the phase anchors (start, gates, end) move, so tasks stretch/shift with their phase.
+// the phase anchors (start, gates, end) move. Tasks use this for their start only.
 function remap(A, B, d) {
   const n = A.length;
   if (d <= A[0]) return d + (B[0] - A[0]);
@@ -59,26 +59,24 @@ const finish = (tl, w, extra) => {
     floor = w.gates[i];
   }
   w.end = Math.max(w.end, floor);
-  let newA = [w.start, ...w.gates, w.end];
-  let oldAnchors = oldA;
-  if (extra) {
-    // an extra anchor at a non-gate date (e.g. the end of a task bar being resized)
-    const at = oldA.findIndex((a) => a >= extra.cut);
-    const idx = at < 0 ? oldA.length : at;
-    const lo = idx > 0 ? newA[idx - 1] : -Infinity;
-    const hi = idx < newA.length ? newA[idx] : Infinity;
-    extra.to = Math.min(hi, Math.max(lo, extra.to));
-    oldAnchors = [...oldA.slice(0, idx), extra.cut, ...oldA.slice(idx)];
-    newA = [...newA.slice(0, idx), extra.to, ...newA.slice(idx)];
-  }
+  const newA = [w.start, ...w.gates, w.end];
   const out = clone(tl);
   out.start = toIso(w.start);
   out.end = toIso(w.end);
   out.gates.forEach((g, i) => (g.date = toIso(w.gates[i])));
-  const map = (iso) => toIso(remap(oldAnchors, newA, toDay(iso)));
+  // stretchAt (resizing a bar): dates before the cut stay, dates at/after it shift with the gates.
+  const map = extra
+    ? (iso) => (toDay(iso) < extra.cut ? iso : toIso(toDay(iso) + extra.shift))
+    : (iso) => toIso(remap(oldA, newA, toDay(iso)));
   for (const t of out.teams) {
     for (const r of t.rows) {
-      for (const k of r.tasks ?? []) { k.start = map(k.start); k.end = map(k.end); }
+      // Tasks are rigid: positioned by where they start, duration unchanged. Only the task
+      // being resized (extra.target) changes length.
+      for (const k of r.tasks ?? []) {
+        const len = toDay(k.end) - toDay(k.start);
+        k.start = map(k.start);
+        k.end = toIso(toDay(k.start) + len);
+      }
       for (const ev of r.events ?? []) ev.date = map(ev.date);
     }
   }
@@ -233,7 +231,8 @@ export function removeItem(tl, teamId, rowId, kind, itemId) {
 /**
  * Stretch/shrink the timeline at an arbitrary date, e.g. when the right edge of a task bar
  * is dragged from `cutIso` to `newIso`. Gates and the end date at/after the cut follow per
- * `opts` (1:1 for 'push'); tasks and events keep their relative position inside their phase.
+ * `opts` (1:1 for 'push'); tasks and events starting before the
+ * cut stay where they are; those at/after it shift by the same amount as the gates.
  * `target` ({teamId,rowId,id}) is the task being resized; its end lands exactly on `newIso`.
  */
 export function stretchAt(tl, cutIso, newIso, opts, target) {
@@ -244,5 +243,5 @@ export function stretchAt(tl, cutIso, newIso, opts, target) {
   const w = work(tl);
   w.gates = w.gates.map((d) => (d >= cut ? d + shift : d));
   if (f > 0 && w.end >= cut) w.end += shift;
-  return finish(tl, w, { cut, to, target });
+  return finish(tl, w, { cut, to, shift, target });
 }
